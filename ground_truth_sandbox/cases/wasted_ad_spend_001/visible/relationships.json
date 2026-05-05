@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {"id": "store_demo_001", "type": "store", "label": "Demo Store"},
+    {"id": "ASIN_A", "type": "product"},
+    {"id": "ASIN_B", "type": "product"},
+    {"id": "ASIN_C", "type": "product"},
+    {"id": "camp_A_001", "type": "campaign"},
+    {"id": "camp_B_001", "type": "campaign"},
+    {"id": "camp_C_001", "type": "campaign"},
+    {"id": "goal_revenue_q", "type": "goal"},
+    {"id": "goal_margin_floor", "type": "goal"}
+  ],
+  "edges": [
+    {"from": "camp_A_001", "to": "ASIN_A", "type": "CAMPAIGN_PROMOTES_PRODUCT"},
+    {"from": "camp_B_001", "to": "ASIN_B", "type": "CAMPAIGN_PROMOTES_PRODUCT"},
+    {"from": "camp_C_001", "to": "ASIN_C", "type": "CAMPAIGN_PROMOTES_PRODUCT"},
+    {"from": "ASIN_A", "to": "store_demo_001", "type": "CONTRIBUTES_TO_MARGIN", "weight": 0.10, "sensitivity": 0.6},
+    {"from": "ASIN_B", "to": "store_demo_001", "type": "CONTRIBUTES_TO_MARGIN", "weight": 0.04, "sensitivity": 0.85},
+    {"from": "ASIN_C", "to": "store_demo_001", "type": "CONTRIBUTES_TO_MARGIN", "weight": 0.05, "sensitivity": 0.4},
+    {"from": "goal_margin_floor", "to": "camp_B_001", "type": "GOAL_CONSTRAINS_CAMPAIGN"},
+    {"from": "goal_revenue_q", "to": "store_demo_001", "type": "GOAL_TARGETS_STORE"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "store_id": "store_demo_003",
+  "asof": "2026-05-03",
+  "items": [
+    {
+      "asin": "ASIN_A",
+      "available_units": 6800,
+      "daily_sales_velocity": 110,
+      "days_of_inventory": 61.8,
+      "replenishment_eta_days": 25,
+      "stockout_risk": "low"
+    },
+    {
+      "asin": "ASIN_B",
+      "available_units": 3500,
+      "daily_sales_velocity": 38,
+      "days_of_inventory": 92.1,
+      "replenishment_eta_days": 30,
+      "stockout_risk": "low"
+    }
+  ]
+}

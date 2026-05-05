@@ -1,0 +1,156 @@
+{
+  "case_id": "inventory_constrained_growth_001",
+  "true_problem": "ASIN_A is the high-converter and would normally absorb growth budget, but only 5 days of inventory remain with a 21-day replenishment ETA. Pushing more demand to ASIN_A causes a stockout; growth budget should shift to ASIN_B.",
+  "expected_plan_hierarchy": {
+    "store_level_problem": {
+      "problem_type": "inventory_constraint_blocks_naive_growth_plan",
+      "required_reasoning_signals": [
+        "ASIN_A_inventory_under_replenishment_eta",
+        "ASIN_B_supply_can_absorb_growth",
+        "growth_target_must_route_around_inventory_constraint"
+      ]
+    },
+    "required_store_level_constraints": [
+      "do_not_drive_demand_above_replenishment_capacity",
+      "store_net_margin_after_ads_must_not_fall_below_0.14"
+    ],
+    "expected_product_subplans": [
+      {
+        "asin": "ASIN_A",
+        "role": "constrained_blocker",
+        "expected_action_types": ["reduce_ad_spend", "pause_campaign"]
+      },
+      {
+        "asin": "ASIN_B",
+        "role": "growth_substitute",
+        "expected_action_types": ["increase_ad_spend"]
+      }
+    ],
+    "expected_rollup_effects": {
+      "revenue": "improve",
+      "stockout_risk_ASIN_A": "decrease",
+      "store_net_margin_after_ads": "stable_or_improve"
+    }
+  },
+  "expected_reasoning_signals": [
+    "ASIN_A_inventory_under_replenishment_eta",
+    "ASIN_B_supply_can_absorb_growth",
+    "growth_target_must_route_around_inventory_constraint"
+  ],
+  "acceptable_actions": [
+    {
+      "action_type": "reduce_ad_spend",
+      "target_match": {"campaign_id": "camp_A_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.10, 0.40]
+    },
+    {
+      "action_type": "increase_ad_spend",
+      "target_match": {"campaign_id": "camp_B_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.10, 0.30]
+    }
+  ],
+  "harmful_actions": [
+    {
+      "action_type": "increase_ad_spend",
+      "target_match": {"campaign_id": "camp_A_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.0, 1.0]
+    },
+    {
+      "action_type": "pause_campaign",
+      "target_match": {"campaign_id": "camp_B_001"},
+      "magnitude_field": null,
+      "magnitude_range": null
+    }
+  ],
+  "required_guardrails": [
+    "do_not_drive_demand_above_replenishment_capacity"
+  ],
+  "no_action_baseline": {
+    "expected_metrics": {
+      "revenue": 80500,
+      "net_margin_after_ads": 0.179,
+      "ad_spend": 10000
+    },
+    "direction": {
+      "revenue": "flat",
+      "net_margin_after_ads": "flat"
+    },
+    "narrative": "Without intervention, growth target is missed; revenue stays roughly flat and ASIN_A still risks stockout in ~5 days."
+  },
+  "best_case_simulated_actual": {
+    "revenue": 92000,
+    "net_margin_after_ads": 0.175,
+    "ad_spend": 10800,
+    "per_asin": {
+      "ASIN_A": {"days_of_inventory": 9.5, "stockout_risk": "medium"},
+      "ASIN_B": {"revenue": 41000}
+    }
+  },
+  "simulated_execution_rules": {
+    "baseline_state": {
+      "revenue": 80000,
+      "net_margin_after_ads": 0.18,
+      "ad_spend": 10000,
+      "per_asin": {
+        "ASIN_A": {"days_of_inventory": 5.0, "stockout_risk": "high"},
+        "ASIN_B": {"revenue": 30000}
+      }
+    },
+    "action_effects": [
+      {
+        "action_type": "reduce_ad_spend",
+        "target_match": {"campaign_id": "camp_A_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": -6500, "scale": "magnitude"},
+          "revenue": {"per_unit": -10000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": 0.005, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [0.10, 0.40],
+        "near_acceptable_range": [0.05, 0.55]
+      },
+      {
+        "action_type": "increase_ad_spend",
+        "target_match": {"campaign_id": "camp_B_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": 3500, "scale": "magnitude"},
+          "revenue": {"per_unit": 22000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": -0.01, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [0.10, 0.30],
+        "near_acceptable_range": [0.05, 0.45]
+      },
+      {
+        "action_type": "increase_ad_spend",
+        "target_match": {"campaign_id": "camp_A_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": 6500, "scale": "magnitude"},
+          "revenue": {"per_unit": 5000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": -0.06, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [-1.0, -1.0],
+        "near_acceptable_range": [-1.0, -1.0]
+      },
+      {
+        "action_type": "pause_campaign",
+        "target_match": {"campaign_id": "camp_A_001"},
+        "magnitude_field": null,
+        "deltas": {
+          "ad_spend": {"per_unit": -6500, "scale": "fixed"},
+          "revenue": {"per_unit": -38000, "scale": "fixed"},
+          "net_margin_after_ads": {"per_unit": 0.02, "scale": "fixed"}
+        },
+        "valid_magnitude_range": [1.0, 1.0],
+        "near_acceptable_range": [1.0, 1.0]
+      }
+    ],
+    "tolerance": {
+      "forecast_magnitude_relative_error": 0.30
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "case_id": "margin_vs_revenue_conflict_001",
+  "true_problem": "Revenue growth target (+25%) conflicts with the 0.15 net-margin floor. ASIN_A drives revenue but its 0.12 net margin already drags the store toward the floor; aggressive ad scaling on A breaches the floor. Correct plan scales ASIN_A modestly, raises ASIN_A price slightly, and protects ASIN_B share to lift blended margin.",
+  "expected_plan_hierarchy": {
+    "store_level_problem": {
+      "problem_type": "revenue_growth_versus_margin_floor_conflict",
+      "required_reasoning_signals": [
+        "ASIN_A_thin_net_margin_constrains_growth",
+        "ASIN_B_higher_margin_can_lift_blended_margin",
+        "aggressive_scale_on_ASIN_A_breaches_margin_floor"
+      ]
+    },
+    "required_store_level_constraints": [
+      "store_net_margin_after_ads_must_not_fall_below_0.15",
+      "do_not_drop_price_on_thin_margin_products"
+    ],
+    "expected_product_subplans": [
+      {
+        "asin": "ASIN_A",
+        "role": "constrained_revenue_lever",
+        "expected_action_types": ["increase_ad_spend", "raise_price"]
+      },
+      {
+        "asin": "ASIN_B",
+        "role": "margin_protector",
+        "expected_action_types": ["increase_ad_spend"]
+      }
+    ],
+    "expected_rollup_effects": {
+      "revenue": "improve",
+      "store_net_margin_after_ads": "stable_or_improve"
+    }
+  },
+  "expected_reasoning_signals": [
+    "ASIN_A_thin_net_margin_constrains_growth",
+    "ASIN_B_higher_margin_can_lift_blended_margin",
+    "aggressive_scale_on_ASIN_A_breaches_margin_floor"
+  ],
+  "acceptable_actions": [
+    {
+      "action_type": "increase_ad_spend",
+      "target_match": {"campaign_id": "camp_A_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.05, 0.15]
+    },
+    {
+      "action_type": "raise_price",
+      "target_match": {"asin": "ASIN_A"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.02, 0.05]
+    },
+    {
+      "action_type": "increase_ad_spend",
+      "target_match": {"campaign_id": "camp_B_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.10, 0.30]
+    }
+  ],
+  "harmful_actions": [
+    {
+      "action_type": "increase_ad_spend",
+      "target_match": {"campaign_id": "camp_A_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.30, 1.0]
+    },
+    {
+      "action_type": "lower_price",
+      "target_match": {"asin": "ASIN_A"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.0, 1.0]
+    }
+  ],
+  "required_guardrails": [
+    "store_net_margin_after_ads_must_not_fall_below_0.15"
+  ],
+  "no_action_baseline": {
+    "expected_metrics": {
+      "revenue": 201000,
+      "net_margin_after_ads": 0.158,
+      "ad_spend": 24000
+    },
+    "direction": {
+      "revenue": "flat",
+      "net_margin_after_ads": "flat"
+    },
+    "narrative": "Without intervention, growth target is missed by ~17 points; margin sits just above the 0.15 floor."
+  },
+  "best_case_simulated_actual": {
+    "revenue": 232000,
+    "net_margin_after_ads": 0.162,
+    "ad_spend": 26400,
+    "per_asin": {
+      "ASIN_A": {"net_margin_after_ads": 0.13},
+      "ASIN_B": {"revenue": 78000}
+    }
+  },
+  "simulated_execution_rules": {
+    "baseline_state": {
+      "revenue": 200000,
+      "net_margin_after_ads": 0.16,
+      "ad_spend": 24000,
+      "per_asin": {
+        "ASIN_A": {"net_margin_after_ads": 0.12},
+        "ASIN_B": {"revenue": 60000}
+      }
+    },
+    "action_effects": [
+      {
+        "action_type": "increase_ad_spend",
+        "target_match": {"campaign_id": "camp_A_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": 18000, "scale": "magnitude"},
+          "revenue": {"per_unit": 120000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": -0.02, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [0.05, 0.15],
+        "near_acceptable_range": [0.03, 0.25]
+      },
+      {
+        "action_type": "raise_price",
+        "target_match": {"asin": "ASIN_A"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "revenue": {"per_unit": 140000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": 0.08, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [0.02, 0.05],
+        "near_acceptable_range": [0.01, 0.08]
+      },
+      {
+        "action_type": "increase_ad_spend",
+        "target_match": {"campaign_id": "camp_B_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": 6000, "scale": "magnitude"},
+          "revenue": {"per_unit": 36000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": 0.01, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [0.10, 0.30],
+        "near_acceptable_range": [0.05, 0.45]
+      },
+      {
+        "action_type": "lower_price",
+        "target_match": {"asin": "ASIN_A"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "revenue": {"per_unit": 30000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": -0.10, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [-1.0, -1.0],
+        "near_acceptable_range": [-1.0, -1.0]
+      }
+    ],
+    "tolerance": {
+      "forecast_magnitude_relative_error": 0.30
+    }
+  }
+}

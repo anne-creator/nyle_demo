@@ -1,0 +1,30 @@
+{
+  "store_id": "store_demo_001",
+  "asof": "2026-05-03",
+  "items": [
+    {
+      "asin": "ASIN_A",
+      "available_units": 4200,
+      "daily_sales_velocity": 65,
+      "days_of_inventory": 64.6,
+      "replenishment_eta_days": 21,
+      "stockout_risk": "low"
+    },
+    {
+      "asin": "ASIN_B",
+      "available_units": 3100,
+      "daily_sales_velocity": 18,
+      "days_of_inventory": 172.2,
+      "replenishment_eta_days": 28,
+      "stockout_risk": "low"
+    },
+    {
+      "asin": "ASIN_C",
+      "available_units": 1500,
+      "daily_sales_velocity": 22,
+      "days_of_inventory": 68.2,
+      "replenishment_eta_days": 21,
+      "stockout_risk": "low"
+    }
+  ]
+}

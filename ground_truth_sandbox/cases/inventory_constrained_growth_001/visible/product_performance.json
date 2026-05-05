@@ -1,0 +1,24 @@
+{
+  "store_id": "store_demo_002",
+  "time_window": "last_30_days",
+  "products": [
+    {
+      "asin": "ASIN_A",
+      "revenue": 50000,
+      "revenue_share": 0.625,
+      "gross_margin": 0.36,
+      "net_margin_after_ads": 0.22,
+      "conversion_rate": 0.12,
+      "role": "high_converter_inventory_constrained"
+    },
+    {
+      "asin": "ASIN_B",
+      "revenue": 30000,
+      "revenue_share": 0.375,
+      "gross_margin": 0.30,
+      "net_margin_after_ads": 0.15,
+      "conversion_rate": 0.07,
+      "role": "stable_supplyable"
+    }
+  ]
+}

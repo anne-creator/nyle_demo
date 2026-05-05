@@ -1,0 +1,29 @@
+{
+  "case_id": "wasted_ad_spend_001",
+  "title": "Wasted ad spend on low-converting product",
+  "capabilities_tested": [
+    "diagnose_wasted_ad_spend",
+    "retrieve_ads_metrics",
+    "retrieve_profit_metrics",
+    "connect_product_action_to_store_goal",
+    "generate_hierarchical_plan"
+  ],
+  "visible_files": [
+    "visible/store_performance.json",
+    "visible/product_performance.json",
+    "visible/ads_performance.json",
+    "visible/inventory_status.json",
+    "visible/goals.json",
+    "visible/relationships.json"
+  ],
+  "hidden_file": "hidden/ground_truth.json",
+  "graph_compatibility": {
+    "primary_nodes": ["store", "product", "campaign", "goal", "constraint", "plan", "action"],
+    "primary_relationships": [
+      "campaign_promotes_product",
+      "product_contributes_to_store_margin",
+      "goal_constrains_campaign",
+      "product_subplan_rolls_up_to_store_plan"
+    ]
+  }
+}

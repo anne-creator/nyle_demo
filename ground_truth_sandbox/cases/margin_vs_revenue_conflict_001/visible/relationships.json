@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id": "store_demo_003", "type": "store", "label": "Demo Store 3"},
+    {"id": "ASIN_A", "type": "product"},
+    {"id": "ASIN_B", "type": "product"},
+    {"id": "camp_A_001", "type": "campaign"},
+    {"id": "camp_B_001", "type": "campaign"},
+    {"id": "goal_growth", "type": "goal"},
+    {"id": "goal_margin_floor", "type": "goal"}
+  ],
+  "edges": [
+    {"from": "camp_A_001", "to": "ASIN_A", "type": "CAMPAIGN_PROMOTES_PRODUCT"},
+    {"from": "camp_B_001", "to": "ASIN_B", "type": "CAMPAIGN_PROMOTES_PRODUCT"},
+    {"from": "ASIN_A", "to": "store_demo_003", "type": "CONTRIBUTES_TO_REVENUE", "weight": 0.70, "sensitivity": 0.7},
+    {"from": "ASIN_B", "to": "store_demo_003", "type": "CONTRIBUTES_TO_MARGIN", "weight": 0.27, "sensitivity": 0.6},
+    {"from": "goal_growth", "to": "goal_margin_floor", "type": "GOAL_TENSION", "weight": 0.8},
+    {"from": "goal_margin_floor", "to": "camp_A_001", "type": "GOAL_CONSTRAINS_CAMPAIGN"}
+  ]
+}

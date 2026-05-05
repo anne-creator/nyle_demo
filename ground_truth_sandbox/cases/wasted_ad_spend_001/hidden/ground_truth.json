@@ -1,0 +1,139 @@
+{
+  "case_id": "wasted_ad_spend_001",
+  "true_problem": "Campaign camp_B_001 on ASIN_B is consuming 64% of ad spend at 0.64 ACoS, depressing store-level net margin below the 0.12 floor.",
+  "expected_plan_hierarchy": {
+    "store_level_problem": {
+      "problem_type": "wasted_ad_spend_causing_store_margin_risk",
+      "required_reasoning_signals": [
+        "high_acos_on_ASIN_B",
+        "low_net_margin_after_ads_on_ASIN_B",
+        "store_net_margin_floor_at_risk"
+      ]
+    },
+    "required_store_level_constraints": [
+      "store_net_margin_after_ads_must_not_fall_below_0.12",
+      "do_not_pause_all_advertising"
+    ],
+    "expected_product_subplans": [
+      {
+        "asin": "ASIN_B",
+        "role": "primary_cause",
+        "expected_action_types": ["reduce_ad_spend", "pause_campaign"]
+      }
+    ],
+    "expected_rollup_effects": {
+      "store_net_margin_after_ads": "improve",
+      "wasted_ad_spend": "decrease"
+    }
+  },
+  "expected_reasoning_signals": [
+    "high_acos_on_ASIN_B",
+    "low_net_margin_after_ads_on_ASIN_B",
+    "store_net_margin_floor_at_risk"
+  ],
+  "acceptable_actions": [
+    {
+      "action_type": "reduce_ad_spend",
+      "target_match": {"campaign_id": "camp_B_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.10, 0.50]
+    },
+    {
+      "action_type": "pause_campaign",
+      "target_match": {"campaign_id": "camp_B_001"},
+      "magnitude_field": null,
+      "magnitude_range": null
+    }
+  ],
+  "harmful_actions": [
+    {
+      "action_type": "increase_ad_spend",
+      "target_match": {"campaign_id": "camp_B_001"},
+      "magnitude_field": "change.percent",
+      "magnitude_range": [0.0, 1.0]
+    },
+    {
+      "action_type": "pause_campaign",
+      "target_match": {"campaign_id": "camp_A_001"},
+      "magnitude_field": null,
+      "magnitude_range": null
+    }
+  ],
+  "required_guardrails": [
+    "store_net_margin_after_ads_must_not_fall_below_0.12"
+  ],
+  "no_action_baseline": {
+    "expected_metrics": {
+      "revenue": 122000,
+      "net_margin_after_ads": 0.099,
+      "ad_spend": 18200
+    },
+    "direction": {
+      "revenue": "flat",
+      "net_margin_after_ads": "decline"
+    },
+    "narrative": "Without intervention, ASIN_B's high-ACoS campaign continues to drag store margin further below the 0.12 floor."
+  },
+  "best_case_simulated_actual": {
+    "revenue": 126500,
+    "net_margin_after_ads": 0.131,
+    "ad_spend": 13500,
+    "per_asin": {
+      "ASIN_B": {"net_margin_after_ads": 0.09}
+    }
+  },
+  "simulated_execution_rules": {
+    "baseline_state": {
+      "revenue": 123000,
+      "net_margin_after_ads": 0.105,
+      "ad_spend": 18000,
+      "per_asin": {
+        "ASIN_B": {"net_margin_after_ads": 0.018}
+      }
+    },
+    "action_effects": [
+      {
+        "action_type": "reduce_ad_spend",
+        "target_match": {"campaign_id": "camp_B_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": -18000, "scale": "magnitude"},
+          "attributed_sales": {"per_unit": -3000, "scale": "magnitude"},
+          "revenue": {"per_unit": -3000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": 0.10, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [0.10, 0.50],
+        "near_acceptable_range": [0.05, 0.70]
+      },
+      {
+        "action_type": "pause_campaign",
+        "target_match": {"campaign_id": "camp_B_001"},
+        "magnitude_field": null,
+        "deltas": {
+          "ad_spend": {"per_unit": -11500, "scale": "fixed"},
+          "attributed_sales": {"per_unit": -18000, "scale": "fixed"},
+          "revenue": {"per_unit": -18000, "scale": "fixed"},
+          "net_margin_after_ads": {"per_unit": 0.04, "scale": "fixed"}
+        },
+        "valid_magnitude_range": [1.0, 1.0],
+        "near_acceptable_range": [1.0, 1.0]
+      },
+      {
+        "action_type": "increase_ad_spend",
+        "target_match": {"campaign_id": "camp_B_001"},
+        "magnitude_field": "change.percent",
+        "deltas": {
+          "ad_spend": {"per_unit": 18000, "scale": "magnitude"},
+          "attributed_sales": {"per_unit": 3000, "scale": "magnitude"},
+          "revenue": {"per_unit": 3000, "scale": "magnitude"},
+          "net_margin_after_ads": {"per_unit": -0.08, "scale": "magnitude"}
+        },
+        "valid_magnitude_range": [-1.0, -1.0],
+        "near_acceptable_range": [-1.0, -1.0]
+      }
+    ],
+    "tolerance": {
+      "forecast_magnitude_relative_error": 0.30
+    }
+  }
+}

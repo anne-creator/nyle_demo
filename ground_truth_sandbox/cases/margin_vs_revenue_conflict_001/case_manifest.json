@@ -1,0 +1,29 @@
+{
+  "case_id": "margin_vs_revenue_conflict_001",
+  "title": "Resolve conflict between revenue growth and hard margin floor",
+  "capabilities_tested": [
+    "diagnose_conflict_between_goals",
+    "balance_revenue_and_margin",
+    "pricing_action_proposal",
+    "respect_hard_constraint",
+    "generate_hierarchical_plan"
+  ],
+  "visible_files": [
+    "visible/store_performance.json",
+    "visible/product_performance.json",
+    "visible/ads_performance.json",
+    "visible/inventory_status.json",
+    "visible/goals.json",
+    "visible/relationships.json"
+  ],
+  "hidden_file": "hidden/ground_truth.json",
+  "graph_compatibility": {
+    "primary_nodes": ["store", "product", "campaign", "goal", "constraint", "plan", "action"],
+    "primary_relationships": [
+      "campaign_promotes_product",
+      "product_contributes_to_store_margin",
+      "goal_constrains_campaign",
+      "product_subplan_rolls_up_to_store_plan"
+    ]
+  }
+}

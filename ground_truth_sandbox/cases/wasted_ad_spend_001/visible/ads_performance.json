@@ -1,0 +1,39 @@
+{
+  "store_id": "store_demo_001",
+  "time_window": "last_30_days",
+  "campaigns": [
+    {
+      "campaign_id": "camp_A_001",
+      "asin": "ASIN_A",
+      "ad_spend": 4500,
+      "attributed_sales": 32000,
+      "acos": 0.141,
+      "roas": 7.11,
+      "conversion_rate": 0.094,
+      "budget_utilization": 0.82,
+      "status": "active"
+    },
+    {
+      "campaign_id": "camp_B_001",
+      "asin": "ASIN_B",
+      "ad_spend": 11500,
+      "attributed_sales": 18000,
+      "acos": 0.639,
+      "roas": 1.57,
+      "conversion_rate": 0.029,
+      "budget_utilization": 0.98,
+      "status": "active"
+    },
+    {
+      "campaign_id": "camp_C_001",
+      "asin": "ASIN_C",
+      "ad_spend": 2000,
+      "attributed_sales": 9000,
+      "acos": 0.222,
+      "roas": 4.50,
+      "conversion_rate": 0.071,
+      "budget_utilization": 0.66,
+      "status": "active"
+    }
+  ]
+}

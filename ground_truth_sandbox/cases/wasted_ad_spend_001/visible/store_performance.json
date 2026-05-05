@@ -1,0 +1,17 @@
+{
+  "store_id": "store_demo_001",
+  "time_window": "last_30_days",
+  "metrics": {
+    "revenue": 123000,
+    "gross_profit": 38400,
+    "ad_spend": 18000,
+    "acos": 0.146,
+    "net_profit_after_ads": 12915,
+    "net_margin_after_ads": 0.105
+  },
+  "goal_progress": {
+    "revenue_goal_pct_attained": 0.93,
+    "net_margin_floor_status": "at_risk",
+    "net_margin_floor_target": 0.12
+  }
+}

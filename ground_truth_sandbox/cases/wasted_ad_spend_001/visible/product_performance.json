@@ -1,0 +1,33 @@
+{
+  "store_id": "store_demo_001",
+  "time_window": "last_30_days",
+  "products": [
+    {
+      "asin": "ASIN_A",
+      "revenue": 60000,
+      "revenue_share": 0.488,
+      "gross_margin": 0.34,
+      "net_margin_after_ads": 0.21,
+      "conversion_rate": 0.092,
+      "role": "hero"
+    },
+    {
+      "asin": "ASIN_B",
+      "revenue": 42000,
+      "revenue_share": 0.341,
+      "gross_margin": 0.26,
+      "net_margin_after_ads": 0.018,
+      "conversion_rate": 0.034,
+      "role": "ad_dependent_underperformer"
+    },
+    {
+      "asin": "ASIN_C",
+      "revenue": 21000,
+      "revenue_share": 0.171,
+      "gross_margin": 0.31,
+      "net_margin_after_ads": 0.14,
+      "conversion_rate": 0.078,
+      "role": "stable_supporter"
+    }
+  ]
+}
