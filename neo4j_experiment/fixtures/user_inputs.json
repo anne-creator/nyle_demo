@@ -1,0 +1,96 @@
+{
+  "_comment": "User set inputs from the dashboard write API. Goals, guardrails, and inventory policies. Treated as INPUT (just like the 7 read APIs) because users may change them at any time. The loader rebuilds these nodes every night from this file.",
+  "endpoint": "user_inputs",
+  "fetched_at": "2026-05-03T08:00:00Z",
+  "store_id": "store_demo_001",
+  "goals": [
+    {
+      "goal_id": "goal_revenue_q",
+      "scope": {"type": "store", "id": "store_demo_001"},
+      "metric": "revenue",
+      "operator": ">=",
+      "target": 132000,
+      "horizon": "quarter",
+      "priority": "high"
+    },
+    {
+      "goal_id": "goal_margin_floor",
+      "scope": {"type": "store", "id": "store_demo_001"},
+      "metric": "net_margin_after_ads",
+      "operator": ">=",
+      "target": 0.12,
+      "horizon": "rolling_30d",
+      "priority": "must_respect"
+    },
+    {
+      "goal_id": "goal_asin_a_share",
+      "scope": {"type": "product", "id": "ASIN_A"},
+      "metric": "revenue_share",
+      "operator": ">=",
+      "target": 0.50,
+      "horizon": "rolling_30d",
+      "priority": "medium"
+    }
+  ],
+  "guardrails": [
+    {
+      "guardrail_id": "gr_margin_floor",
+      "scope": {"type": "store", "id": "store_demo_001"},
+      "rule": "store_net_margin_after_ads_must_not_fall_below_0.12",
+      "metric": "net_margin_after_ads",
+      "op": ">=",
+      "value": 0.12,
+      "period": "rolling_30d",
+      "kind": "must_respect"
+    },
+    {
+      "guardrail_id": "gr_no_full_pause",
+      "scope": {"type": "store", "id": "store_demo_001"},
+      "rule": "do_not_pause_all_advertising",
+      "metric": "active_campaign_count",
+      "op": ">",
+      "value": 0,
+      "period": "instant",
+      "kind": "must_respect"
+    },
+    {
+      "guardrail_id": "gr_ad_spend_cap_monthly",
+      "scope": {"type": "store", "id": "store_demo_001"},
+      "rule": "monthly_ad_spend_must_not_exceed_15000",
+      "metric": "ad_spend",
+      "op": "<=",
+      "value": 15000,
+      "period": "month",
+      "kind": "must_respect"
+    }
+  ],
+  "inventory_policies": [
+    {
+      "policy_id": "policy_ASIN_A",
+      "scope": {"type": "product", "id": "ASIN_A"},
+      "lead_time_min_days": 6,
+      "lead_time_max_days": 17,
+      "safety_stock_days": 7,
+      "target_doi_days": 60,
+      "max_single_order_units": 5000
+    },
+    {
+      "policy_id": "policy_ASIN_B",
+      "scope": {"type": "product", "id": "ASIN_B"},
+      "lead_time_min_days": 6,
+      "lead_time_max_days": 17,
+      "safety_stock_days": 7,
+      "target_doi_days": 60,
+      "max_single_order_units": 5000
+    },
+    {
+      "policy_id": "policy_ASIN_C",
+      "scope": {"type": "product", "id": "ASIN_C"},
+      "lead_time_min_days": 6,
+      "lead_time_max_days": 17,
+      "safety_stock_days": 7,
+      "target_doi_days": 60,
+      "max_single_order_units": 5000
+    }
+  ]
+}

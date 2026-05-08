@@ -1,0 +1,103 @@
+{
+  "_comment": "InventoryExecutiveSummaryResponseSchema. Per product inventory state plus in flight purchase and shipment orders.",
+  "endpoint": "inventory_executive_summary",
+  "fetched_at": "2026-05-03T08:00:00Z",
+  "time_window": "asof",
+  "store_id": "store_demo_001",
+  "responses": [
+    {
+      "scope": {"type": "product", "id": "ASIN_A", "name": "Widget A", "role": "hero", "gross_margin": 0.42, "conversion_rate": 0.11},
+      "data": {
+        "_tag": "InventoryExecutiveSummaryResponseSchema",
+        "fba_in_stock_rate": 1.0,
+        "fbt_in_stock_rate": 1.0,
+        "three_pl_in_stock_rate": 1.0,
+        "storage_costs": 320,
+        "shipping_costs": 0,
+        "forecasting_accuracy": 0.91,
+        "inventory_turnover": 6.4,
+        "safety_stock": 455,
+        "doi_available": 64.6,
+        "total_doi": 85.6,
+        "estimated_stock_out_date": "2026-07-07",
+        "available_stock": 4200,
+        "in_transit": 0,
+        "receiving": 0,
+        "total_available": 4200,
+        "units_to_order": 0,
+        "recommended_order_date": "2026-06-15",
+        "lost_sales": 0,
+        "purchase_orders": [],
+        "shipment_orders": []
+      }
+    },
+    {
+      "scope": {"type": "product", "id": "ASIN_B", "name": "Widget B", "role": "long-tail", "gross_margin": 0.35, "conversion_rate": 0.08},
+      "data": {
+        "_tag": "InventoryExecutiveSummaryResponseSchema",
+        "fba_in_stock_rate": 1.0,
+        "fbt_in_stock_rate": 1.0,
+        "three_pl_in_stock_rate": 1.0,
+        "storage_costs": 280,
+        "shipping_costs": 0,
+        "forecasting_accuracy": 0.85,
+        "inventory_turnover": 2.1,
+        "safety_stock": 126,
+        "doi_available": 172.2,
+        "total_doi": 200.2,
+        "estimated_stock_out_date": "2026-10-22",
+        "available_stock": 3100,
+        "in_transit": 0,
+        "receiving": 0,
+        "total_available": 3100,
+        "units_to_order": 0,
+        "recommended_order_date": "2026-08-01",
+        "lost_sales": 0,
+        "purchase_orders": [],
+        "shipment_orders": []
+      }
+    },
+    {
+      "scope": {"type": "product", "id": "ASIN_C", "name": "Widget C", "role": "hero", "gross_margin": 0.38, "conversion_rate": 0.10},
+      "data": {
+        "_tag": "InventoryExecutiveSummaryResponseSchema",
+        "fba_in_stock_rate": 1.0,
+        "fbt_in_stock_rate": 1.0,
+        "three_pl_in_stock_rate": 1.0,
+        "storage_costs": 110,
+        "shipping_costs": 220,
+        "forecasting_accuracy": 0.88,
+        "inventory_turnover": 5.2,
+        "safety_stock": 154,
+        "doi_available": 68.2,
+        "total_doi": 89.2,
+        "estimated_stock_out_date": "2026-07-10",
+        "available_stock": 1500,
+        "in_transit": 800,
+        "receiving": 0,
+        "total_available": 2300,
+        "units_to_order": 1500,
+        "recommended_order_date": "2026-05-20",
+        "lost_sales": 0,
+        "purchase_orders": [
+          {
+            "po_id": "po_ASIN_C_2026_05",
+            "asin": "ASIN_C",
+            "quantity": 1500,
+            "order_date": "2026-04-25",
+            "production_end_date": "2026-05-15"
+          }
+        ],
+        "shipment_orders": [
+          {
+            "shipment_id": "sh_ASIN_C_apr_2026",
+            "asins": ["ASIN_C"],
+            "quantities": {"ASIN_C": 800},
+            "ship_date": "2026-04-22",
+            "arrival_date": "2026-05-08"
+          }
+        ]
+      }
+    }
+  ]
+}
