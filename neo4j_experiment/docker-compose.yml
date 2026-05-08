@@ -1,0 +1,54 @@
+# Local Neo4j instance for the Nyle graph experiment.
+#
+# Why this exists:
+#   Stage 1 of the Nyle agent will replace the get_relationships tool with a
+#   graph-backed query tool. This compose file gives every developer a
+#   throwaway local Neo4j they can load case data into and query with Cypher.
+#
+# Bring it up:
+#   cd neo4j_experiment
+#   docker compose up -d
+#
+# Browser UI:
+#   http://localhost:7474
+#   username: neo4j   password: nyle_local_dev
+#
+# Bolt driver endpoint (used by load_case.py):
+#   bolt://localhost:7687
+#
+# Tear down (keeps data):
+#   docker compose down
+#
+# Tear down + wipe data:
+#   docker compose down -v
+
+services:
+  neo4j:
+    image: neo4j:5.20-community
+    container_name: nyle_neo4j_local
+    ports:
+      - "7474:7474"   # HTTP for Neo4j Browser
+      - "7687:7687"   # Bolt for the Python driver
+    environment:
+      # NEO4J_AUTH must be username/password. The default user is "neo4j".
+      NEO4J_AUTH: neo4j/nyle_local_dev
+      # APOC ships standard graph utility procedures we will likely want
+      # for ETL helpers down the road (apoc.load.json, apoc.periodic, etc).
+      NEO4J_PLUGINS: '["apoc"]'
+      # Memory caps that fit comfortably on a developer laptop.
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    volumes:
+      - nyle_neo4j_data:/data
+      - nyle_neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  nyle_neo4j_data:
+  nyle_neo4j_logs:

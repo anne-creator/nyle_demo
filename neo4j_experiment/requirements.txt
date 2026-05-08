@@ -1,0 +1,4 @@
+# Neo4j experiment dependencies. Kept separate from
+# ground_truth_sandbox/requirements.txt so the sandbox stays light.
+neo4j>=5.20,<6
+python-dotenv>=1.0,<2
